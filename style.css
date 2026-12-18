@@ -1,24 +1,34 @@
+/* ---------- Police locale (optionnelle) ---------- */
 @font-face {
-  font-family: 'Beast';
-  src: url('fonts/Beast-Regular.woff2') format('woff2'),
-       url('fonts/Beast-Regular.otf') format('opentype'),
-       url('fonts/Beast-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
+  font-family: 'Ouest';
+  src: url('fonts/Ouest-regular.woff2') format('woff2'),
+       url('fonts/Ouest-regular.otf') format('opentype'),
+       url('fonts/Ouest-regular.ttf') format('truetype');
   font-display: swap;
+}
+
+/* ---------- Base ---------- */
+html {
+  scrollbar-gutter: stable;
+  font-size: clamp(100%, 0.6rem + 0.5vw, 110%);
 }
 
 body {
   margin: 0;
-  padding: 1.5rem;
+  padding: 0;
   background: #111;
   color: #eee;
   font-family: 'Unica One', sans-serif;
   text-align: center;
 }
 
-a {
-  color: #eee;
+p {
+  font-family: 'Voltaire', sans-serif;
+  font-weight: 400;
+  color: #ccc;                      /* gris clair : moins de contraste, donc plus fin */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.02em;
 }
 
 h1, h2 {
@@ -26,12 +36,34 @@ h1, h2 {
   font-weight: normal;
 }
 
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+main, .contenu {
+  padding: 0 1.5rem 5rem;
+}
+
+/* ---------- Liens ---------- */
+a {
+  color: #fff;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #4659b1;
+}
+
+/* ---------- Bandeau ---------- */
 header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  align-items: flex-start;
+  gap: 0.8rem 1.5rem;
+  padding: 1.5rem;
+  box-sizing: border-box;
 }
 
 .identite {
@@ -40,22 +72,65 @@ header {
 
 .nom {
   font-family: 'Unica One', sans-serif;
-  font-size: 2.5rem;
+  font-size: clamp(1.8rem, 7vw, 3rem);
+  line-height: 1.1;
   text-decoration: none;
 }
 
 .sous-titre {
   margin: 0;
+  font-family: 'Unica One', sans-serif;
   font-size: 1.1rem;
   opacity: 0.7;
 }
 
-nav a {
-  margin-left: 1.5rem;
-  text-decoration: none;
-  font-size: 1.4rem;
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
 }
 
+nav a {
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+/* ---------- Page d'accueil : vidéo plein écran, bandeau par-dessus ---------- */
+.accueil {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.accueil header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.plein-ecran {
+  --ratio: 1.78;   /* format réel de votre vidéo */
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.plein-ecran iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100cqw, calc(var(--ratio) * 100cqh));
+  height: max(100cqh, calc(100cqw / var(--ratio)));
+  border: 0;
+}
+
+/* ---------- Vidéo classique (page Films) ---------- */
 .video {
   width: 100%;
   max-width: 800px;
@@ -63,29 +138,12 @@ nav a {
   border: 0;
 }
 
-.plein-ecran {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  z-index: -1;
-}
-
-.plein-ecran iframe {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100vw;
-  height: 56.25vw;       /* format 16/9 */
-  min-width: 177.78vh;
-  min-height: 100vh;
-  transform: translate(-50%, -50%);
-  border: 0;
-}
-
+/* ---------- Contenu des pages ---------- */
 .contenu {
   max-width: 700px;
   margin: 3rem auto;
   line-height: 1.6;
+  box-sizing: content-box;
 }
 
 .contenu p {
@@ -93,12 +151,7 @@ nav a {
   hyphens: manual;
 }
 
-nav a:hover,
-.nom:hover {
-  color: #5c71d1;
-  text-decoration: none;
-}
-
+/* ---------- Icônes ---------- */
 .reseaux {
   display: flex;
   justify-content: center;
@@ -107,14 +160,254 @@ nav a:hover,
   margin: 2rem 0;
 }
 
-.reseaux a:hover {
-  color: #5c71d1;
-}
-
 .reseaux.coin {
   position: fixed;
   right: 1.5rem;
   bottom: 1.5rem;
   margin: 0;
   z-index: 10;
+}
+
+/* ---------- Grille de films ---------- */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 2.5rem 0 3rem;
+  max-width: 4000px;
+  margin: 0 auto;
+}
+
+.carte {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;      /* vignettes carrées */
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.carte img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* recadre les côtés pour remplir le carré */
+  object-position: center;
+  display: block;
+  transition: transform 0.4s;
+}
+
+.carte:hover img {
+  transform: scale(1.05);
+}
+
+.titre-carte {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  text-align: left;
+  font-family: 'Unica One', sans-serif;
+  font-size: 1.6rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.carte:hover .titre-carte {
+  opacity: 1;
+}
+
+/* Sur écran tactile, il n'y a pas de survol : le titre reste visible */
+@media (hover: none) {
+  .titre-carte {
+    opacity: 1;
+  }
+}
+
+.titre-carte small {
+  font-family: 'Unica One', sans-serif;
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* ---------- Fiche d'un film ---------- */
+.fiche {
+  max-width: 1500px;
+  margin: 2rem auto;
+  line-height: 1.6;
+}
+
+.fiche .infos {
+  opacity: 0.7;
+}
+
+.fiche p {
+  text-align: justify;
+  hyphens: manual;
+}
+
+.fiche .infos {
+  text-align: center;   /* les infos (année, durée) restent centrées */
+}
+
+.fiche {
+  font-size: clamp(0.6rem, 0.8rem + 0.6vw, 1.2rem);
+}
+
+.fiche p {
+  font-size: 1em;
+  line-height: 1.7;
+}
+
+.fiche h2 {
+  font-size: 1.5rem;
+}
+
+.fiche h2 {
+  margin-bottom: 0.2rem;
+}
+
+.fiche .infos {
+  margin-top: 0;
+}
+
+/* ---------- Galerie ---------- */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.galerie img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.galerie img:hover {
+  opacity: 0.85;
+  }
+
+/* ---------- Plein écran ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox img {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.lb-fermer {
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2.5rem;
+}
+
+.lb-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 3.5rem;
+  padding: 1rem;
+}
+
+.lb-prec { left: 0.5rem; }
+.lb-suiv { right: 0.5rem; }
+
+
+
+/* ---------- Smartphone ---------- */
+@media (max-width: 600px) {
+  header {
+    flex-wrap: nowrap;
+    padding: 1rem;
+  }
+
+  .nom {
+    font-size: clamp(1.3rem, 6vw, 2rem);
+  }
+
+  .sous-titre {
+    font-size: 0.8rem;
+  }
+
+  nav {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 0.4rem;
+    text-align: right;
+  }
+
+  nav a {
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+  }
+
+  main, .contenu {
+    padding: 0 1rem 5rem;
+  }
+
+  .contenu {
+    margin: 1.5rem auto;
+  }
+
+  .contenu p {
+    text-align: left;
+  }
+
+  .reseaux.coin {
+    right: 1rem;
+    bottom: 1rem;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .titre-carte {
+    font-size: 1.2rem;
+    padding: 0.7rem;
+  }
+
+  .titre-carte small {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .galerie {
+    grid-template-columns: 1fr;
+  }
 }
