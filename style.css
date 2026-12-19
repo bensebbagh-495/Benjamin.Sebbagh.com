@@ -10,7 +10,6 @@
 /* ---------- Base ---------- */
 html {
   scrollbar-gutter: stable;
-  font-size: clamp(100%, 0.6rem + 0.5vw, 110%);
 }
 
 body {
@@ -25,7 +24,7 @@ body {
 p {
   font-family: 'Voltaire', sans-serif;
   font-weight: 400;
-  color: #ccc;                      /* gris clair : moins de contraste, donc plus fin */
+  color: #ccc;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   letter-spacing: 0.02em;
@@ -36,14 +35,9 @@ h1, h2 {
   font-weight: normal;
 }
 
-
 img {
   max-width: 100%;
   height: auto;
-}
-
-main, .contenu {
-  padding: 0 1.5rem 5rem;
 }
 
 /* ---------- Liens ---------- */
@@ -112,7 +106,9 @@ nav a {
 }
 
 .plein-ecran {
-  --ratio: 1.78;   /* format réel de votre vidéo */
+  --ratio: 1.7778;   /* format réel de la vidéo */
+  --x: 50%;
+  --y: 0%;
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -130,25 +126,103 @@ nav a {
   border: 0;
 }
 
-/* ---------- Vidéo classique (page Films) ---------- */
-.video {
-  width: 100%;
-  max-width: 800px;
-  aspect-ratio: 16 / 9;
-  border: 0;
+/* ---------- Titres (toutes les pages) ---------- */
+/* Taille par défaut d'un titre sans classe */
+main h2 {
+  font-size: clamp(1.3rem, 1rem + 1.8vw, 2.4rem);
+  line-height: 1.1;
+  overflow-wrap: break-word;
 }
 
-/* ---------- Contenu des pages ---------- */
+/* Tailles au choix : <h2 class="grand">, "moyen" ou "petit" */
+.grand {
+  font-size: clamp(1.6rem, 1rem + 3vw, 3.5rem);
+}
+
+.moyen {
+  font-size: clamp(1.3rem, 1rem + 1.8vw, 2.4rem);
+}
+
+.petit {
+  font-size: clamp(1.1rem, 1rem + 0.8vw, 1.6rem);
+}
+
+/* ---------- Espace de contenu (toutes les pages) ---------- */
+main {
+  padding: 0 1.5rem 5rem;
+}
+
+.contenu,
+.fiche {
+  line-height: 1.7;
+}
+
+.contenu p,
+.fiche p {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 1em;
+  text-align: justify;
+  hyphens: manual;
+}
+
+/* Page Contact et pages classiques */
 .contenu {
-  max-width: 700px;
+  max-width: 900px;
   margin: 3rem auto;
-  line-height: 1.6;
+  font-size: clamp(1rem, 0.7rem + 0.6vw, 1.2rem);
   box-sizing: content-box;
 }
 
-.contenu p {
-  text-align: justify;
-  hyphens: manual;
+.contenu h2 {
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+}
+
+/* Fiche d'un film */
+.fiche {
+  max-width: 1500px;
+  margin: 0 auto;
+  font-size: clamp(0.8rem, 0.7rem + 0.6vw, 1.2rem);
+}
+
+.fiche h2 {
+  margin-bottom: 1rem;
+}
+
+.fiche .infos {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* Vidéo */
+.video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 2.39 / 1;   /* format cinéma */
+  border: 0;
+  margin: 2rem 0 3rem;
+}
+
+/* Images isolées */
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fiche figure {
+  margin: 2rem 0;
+}
+
+.fiche figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
 }
 
 /* ---------- Icônes ---------- */
@@ -181,7 +255,7 @@ nav a {
 .carte {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 3;      /* vignettes carrées */
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   text-decoration: none;
 }
@@ -189,7 +263,7 @@ nav a {
 .carte img {
   width: 100%;
   height: 100%;
-  object-fit: cover;        /* recadre les côtés pour remplir le carré */
+  object-fit: cover;
   object-position: center;
   display: block;
   transition: transform 0.4s;
@@ -218,58 +292,10 @@ nav a {
   opacity: 1;
 }
 
-/* Sur écran tactile, il n'y a pas de survol : le titre reste visible */
-@media (hover: none) {
-  .titre-carte {
-    opacity: 1;
-  }
-}
-
 .titre-carte small {
   font-family: 'Unica One', sans-serif;
   font-size: 1.2rem;
   opacity: 0.8;
-}
-
-/* ---------- Fiche d'un film ---------- */
-.fiche {
-  max-width: 1500px;
-  margin: 2rem auto;
-  line-height: 1.6;
-}
-
-.fiche .infos {
-  opacity: 0.7;
-}
-
-.fiche p {
-  text-align: justify;
-  hyphens: manual;
-}
-
-.fiche .infos {
-  text-align: center;   /* les infos (année, durée) restent centrées */
-}
-
-.fiche {
-  font-size: clamp(0.6rem, 0.8rem + 0.6vw, 1.2rem);
-}
-
-.fiche p {
-  font-size: 1em;
-  line-height: 1.7;
-}
-
-.fiche h2 {
-  font-size: 1.5rem;
-}
-
-.fiche h2 {
-  margin-bottom: 0.2rem;
-}
-
-.fiche .infos {
-  margin-top: 0;
 }
 
 /* ---------- Galerie ---------- */
@@ -290,9 +316,9 @@ nav a {
 
 .galerie img:hover {
   opacity: 0.85;
-  }
+}
 
-/* ---------- Plein écran ---------- */
+/* ---------- Plein écran (agrandissement des images) ---------- */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -341,9 +367,18 @@ nav a {
 .lb-prec { left: 0.5rem; }
 .lb-suiv { right: 0.5rem; }
 
+/* ====================================================== */
+/* ---------- Écrans adaptés (toujours à la fin) -------- */
+/* ====================================================== */
 
+/* Écran tactile : pas de survol, le titre reste visible */
+@media (hover: none) {
+  .titre-carte {
+    opacity: 1;
+  }
+}
 
-/* ---------- Smartphone ---------- */
+/* Smartphone */
 @media (max-width: 600px) {
   header {
     flex-wrap: nowrap;
@@ -370,7 +405,7 @@ nav a {
     font-size: clamp(0.9rem, 4vw, 1.1rem);
   }
 
-  main, .contenu {
+  main {
     padding: 0 1rem 5rem;
   }
 
@@ -378,7 +413,8 @@ nav a {
     margin: 1.5rem auto;
   }
 
-  .contenu p {
+  .contenu p,
+  .fiche p {
     text-align: left;
   }
 
@@ -389,6 +425,7 @@ nav a {
   }
 }
 
+/* Smartphone en portrait */
 @media (max-width: 600px) and (orientation: portrait) {
   .titre-carte {
     font-size: 1.2rem;
@@ -400,13 +437,9 @@ nav a {
   }
 }
 
+/* Très petits écrans : une seule colonne */
 @media (max-width: 400px) {
-  .grille {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 400px) {
+  .grille,
   .galerie {
     grid-template-columns: 1fr;
   }
